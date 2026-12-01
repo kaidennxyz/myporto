@@ -1,55 +1,39 @@
-import emailjs from '@emailjs/browser';
-import { useState, useEffect, useRef } from "react";
-import myFace from './assets/myFace.jpeg';
+import emailjs from "@emailjs/browser";
+import { useState, useEffect } from "react";
+import myFace from "./assets/myFace.jpeg";
+import brunsjDesktop from "./assets/work/brunsj-desktop.png";
+import brunsjMobile from "./assets/work/brunsj-mobile.png";
+import kleaDesktop from "./assets/work/klea-desktop.png";
+import kleaMobile from "./assets/work/klea-mobile.png";
+import shuttlDesktop from "./assets/work/myshuttl-desktop.png";
+import shuttlMobile from "./assets/work/myshuttl-mobile.png";
+import utDesktop from "./assets/work/utadmin-desktop.png";
+import utMobile from "./assets/work/utadmin-mobile.png";
+import { Tile } from "./tiles.jsx";
+import { C, stripBackground } from "./tileTokens.js";
 
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// ─── ICONS ───────────────────────────────────────────────────────────────────
 
-// ─── SHARED ──────────────────────────────────────────────────────────────────
+const Arrow = ({ up }) => (
+  <svg className="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true">
+    {up ? <path d="M6 14L14 6M7 6h7v7" /> : <path d="M3 10h13M11 5l5 5-5 5" />}
+  </svg>
+);
 
-function SectionLabel({ num, children }) {
-  return (
-    <div className="label" data-reveal>
-      <b>{num}</b>
-      {children}
-    </div>
-  );
-}
-
-function SectionTitle({ children }) {
-  return <h2 className="title" data-reveal>{children}</h2>;
-}
-
-// Fades elements marked with [data-reveal] in as they scroll into view.
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll("[data-reveal]");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach(el => el.classList.add("is-in"));
-      return;
-    }
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
+const Strip = ({ motif = "star", ground = C.teal, figure = C.ochre, dot = C.bone, className = "" }) => (
+  <div className={`strip ${className}`} style={{ backgroundImage: stripBackground({ motif, ground, figure, dot }) }} aria-hidden="true" />
+);
 
 // ─── NAV ─────────────────────────────────────────────────────────────────────
 
-const NAV_LINKS = ["About", "Services", "Work", "Process"];
+const NAV = [["Work", "work"], ["Services", "services"], ["About", "about"], ["Experience", "experience"]];
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 40);
+    const fn = () => setScrolled(window.scrollY > 24);
     fn();
     window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
@@ -59,7 +43,7 @@ function Nav() {
     document.body.classList.toggle("menu-open", open);
     if (!open) return;
     const onKey = e => e.key === "Escape" && setOpen(false);
-    const onResize = () => window.innerWidth > 860 && setOpen(false);
+    const onResize = () => window.innerWidth > 880 && setOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -71,222 +55,218 @@ function Nav() {
   const close = () => setOpen(false);
 
   return (
-    <>
-      <nav className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`} aria-label="Main">
-        <a href="#" className="brand" onClick={close}>Teja<i>.</i></a>
-        <ul className="nav-links">
-          {NAV_LINKS.map(l => (
-            <li key={l}><a href={`#${l.toLowerCase()}`}>{l}</a></li>
-          ))}
-        </ul>
-        <div className="nav-right">
-          <a href="#contact" className="btn btn--primary" onClick={close}>Hire me</a>
-          <button
-            type="button" className="burger"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open} aria-controls="menu"
-            onClick={() => setOpen(o => !o)}
-          >
-            <span /><span />
-          </button>
-        </div>
-      </nav>
+    <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <div className="nav-bar">
+        <a href="#top" className="brand" onClick={close} aria-label="Teja, back to top">
+          <Tile motif="star" className="brand-tile" />
+          <span>Teja<i>.</i></span>
+        </a>
+        <nav aria-label="Main">
+          <ul className="nav-links">
+            {NAV.map(([label, id]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
+          </ul>
+        </nav>
+        <a href="#contact" className="btn btn--red nav-cta" onClick={close}>Hire me</a>
+        <button
+          type="button" className="burger"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open} aria-controls="menu"
+          onClick={() => setOpen(o => !o)}
+        >
+          <span /><span />
+        </button>
+      </div>
 
-      <div id="menu" className={`menu${open ? " is-open" : ""}`} aria-hidden={!open}>
+      <div id="menu" className="menu" hidden={!open}>
         <ul>
-          {[...NAV_LINKS, "Contact"].map((l, i) => (
-            <li key={l}>
-              <a href={`#${l.toLowerCase()}`} onClick={close} tabIndex={open ? 0 : -1}>
-                <small>{`0${i + 1}`}</small>{l}
-              </a>
+          {[...NAV, ["Contact", "contact"]].map(([label, id], i) => (
+            <li key={id} style={{ "--i": i }}>
+              <a href={`#${id}`} onClick={close}>{label}</a>
             </li>
           ))}
         </ul>
-        <p>Web Developer · Surabaya, Indonesia</p>
+        <a href="https://wa.me/6281335345484" className="btn btn--red menu-cta" target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp <Arrow up />
+        </a>
       </div>
-    </>
+    </header>
   );
 }
 
 // ─── HERO ────────────────────────────────────────────────────────────────────
 
-const TYPED_WORDS = ["landing pages.", "React interfaces.", "web experiences.", "purposeful UIs."];
+// 4×4 floor; the portrait takes a 3×3 block and flat geometric pieces wrap it
+// in an L. Each piece is asymmetric, so a quarter turn always shows.
+// [row, col, rotation, motif, ground, figure, dot]
+const FLOOR = [
+  [0, 0, 0, "quarter", C.teal, C.ochre],
+  [1, 0, 90, "semi", C.ink, C.boneLight],
+  [2, 0, 0, "diag", C.ochre, C.tealDeep],
+  [3, 0, 180, "quarter", C.boneLight, C.teal],
+  [3, 1, 0, "arch", C.tealDeep, C.ochre, C.boneLight],
+  [3, 2, 270, "semi", C.ochre, C.ink],
+  [3, 3, 90, "diag", C.teal, C.boneLight],
+];
 
-function Typed() {
-  const [reduced] = useState(prefersReducedMotion);
-  const [wordIdx, setWordIdx] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(true);
+function Floor() {
+  const [turns, setTurns] = useState(() => FLOOR.map(([, , r]) => r));
+  const [active, setActive] = useState(0);
+  const turn = i => setTurns(t => t.map((v, j) => (j === i ? v + 90 : v)));
 
-  useEffect(() => {
-    if (reduced) return;
-    const target = TYPED_WORDS[wordIdx];
-    let t;
-    if (typing) {
-      if (displayed.length < target.length) {
-        t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 65);
-      } else {
-        t = setTimeout(() => setTyping(false), 2000);
+  // One tab stop for the whole floor; arrow keys walk between tiles.
+  const STEP = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] };
+  const onKey = (e, i) => {
+    const d = STEP[e.key];
+    if (!d) return;
+    e.preventDefault();
+    let [r, c] = FLOOR[i];
+    for (let n = 0; n < 4; n++) {
+      r = (r + d[0] + 4) % 4; c = (c + d[1] + 4) % 4;
+      const j = FLOOR.findIndex(([rr, cc]) => rr === r && cc === c);
+      if (j !== -1) {
+        setActive(j);
+        e.currentTarget.parentElement.querySelectorAll(".floor-tile")[j].focus();
+        return;
       }
-    } else if (displayed.length > 0) {
-      t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 38);
-    } else {
-      t = setTimeout(() => {
-        setWordIdx((wordIdx + 1) % TYPED_WORDS.length);
-        setTyping(true);
-      }, 250);
     }
-    return () => clearTimeout(t);
-  }, [displayed, typing, wordIdx, reduced]);
-
-  if (reduced) return TYPED_WORDS[2];
-  return <>{displayed}<span className="caret" /></>;
-}
-
-function Hero() {
-  const heroRef = useRef(null);
-  const glowRef = useRef(null);
-
-  // Soft light that trails the cursor — desktop pointers only, one write per frame.
-  useEffect(() => {
-    const hero = heroRef.current;
-    const glow = glowRef.current;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || prefersReducedMotion()) return;
-    let raf = 0;
-    const move = e => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = hero.getBoundingClientRect();
-        glow.style.transform = `translate3d(${e.clientX - r.left}px, ${e.clientY - r.top}px, 0)`;
-      });
-    };
-    hero.addEventListener("pointermove", move, { passive: true });
-    return () => {
-      hero.removeEventListener("pointermove", move);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+  };
 
   return (
-    <section id="hero" className="hero" ref={heroRef}>
-      <div className="hero-glow" ref={glowRef} aria-hidden="true" />
-      <svg className="hero-rings" viewBox="0 0 400 400" fill="none" stroke="currentColor" strokeWidth="0.5" aria-hidden="true">
-        {[190, 164, 138, 112, 86, 60, 34].map((r, i) => (
-          <ellipse key={r} cx="200" cy="200" rx={r} ry={r * (0.78 + (i % 3) * 0.07)} transform={`rotate(${i * 24} 200 200)`} />
+    <div className="floor-wrap">
+      <div className="floor" role="group" aria-label="Tile floor: use arrow keys to move, Enter to turn a tile">
+        {FLOOR.map(([row, col], i) => (
+          <button
+            key={`${row}-${col}`}
+            type="button"
+            className="floor-tile"
+            style={{ gridRow: row + 1, gridColumn: col + 1, "--i": i }}
+            onClick={() => { setActive(i); turn(i); }}
+            onKeyDown={e => onKey(e, i)}
+            tabIndex={i === active ? 0 : -1}
+            aria-label={`Turn tile, row ${row + 1}, column ${col + 1}`}
+          >
+            <span className="floor-turn" style={{ transform: `rotate(${turns[i]}deg)` }}>
+              <Tile motif={FLOOR[i][3]} ground={FLOOR[i][4]} figure={FLOOR[i][5]} dot={FLOOR[i][6]} />
+            </span>
+          </button>
         ))}
-      </svg>
-
-      <div className="hero-inner">
-        <span className="label fu">Web Developer · Surabaya, Indonesia</span>
-
-        <h1 className="hero-title fu" style={{ "--d": "0.12s" }} aria-label="I craft clean web experiences.">
-          <span aria-hidden="true">I craft clean</span>
-          <span className="hero-typed" aria-hidden="true"><Typed /></span>
-        </h1>
-
-        <p className="hero-lead fu" style={{ "--d": "0.26s" }}>
-          Fully hand-coded pages in HTML, CSS &amp; React. Built for speed,
-          designed to impress, structured to turn visitors into customers.
-        </p>
-
-        <div className="hero-actions fu" style={{ "--d": "0.4s" }}>
-          <a href="#work" className="btn btn--primary">See my work <span>→</span></a>
-          <a href="#contact" className="btn btn--outline">Let's talk</a>
-        </div>
+        <figure className="floor-portrait">
+          <img src={myFace} alt="Christian Teja Pranata" width="600" height="600" decoding="async" fetchPriority="high" />
+        </figure>
       </div>
-
-      <a href="#about" className="badge fu" style={{ "--d": "0.6s" }} aria-label="Scroll to about section">
-        <svg viewBox="0 0 136 136" aria-hidden="true">
-          <defs>
-            <path id="badge-circle" d="M68 68 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0" />
-          </defs>
-          <text>
-            <textPath href="#badge-circle">Available for freelance ✦ Scroll to explore ✦</textPath>
-          </text>
-        </svg>
-        <span aria-hidden="true">↓</span>
-      </a>
-
-      <ul className="hero-meta fu" style={{ "--d": "0.55s" }}>
-        <li><small>Based in</small><strong>Surabaya, Indonesia</strong></li>
-        <li><small>Studying at</small><strong><a className="text-link" href="https://istts.ac.id" target="_blank" rel="noopener noreferrer">ISTTS</a></strong></li>
-        <li><small>Status</small><strong>Open for freelance</strong></li>
-      </ul>
-    </section>
-  );
-}
-
-// ─── MARQUEE ─────────────────────────────────────────────────────────────────
-
-const MARQUEE = ["Landing pages", "React interfaces", "Responsive layouts", "Hand-coded", "Fast by default", "Conversion-focused"];
-
-function Marquee() {
-  return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee-track">
-        {[...MARQUEE, ...MARQUEE].map((m, i) => <span key={i}>{m}</span>)}
-      </div>
+      <p className="floor-note">Tap a tile to turn it.</p>
     </div>
   );
 }
 
-// ─── ABOUT ───────────────────────────────────────────────────────────────────
-
-function About() {
-  const stack = ["HTML5", "CSS3", "JavaScript", "React", "Responsive", "Figma", "Git", "Vite", "EmailJS", "TailwindCSS"];
+function Hero() {
   return (
-    <section id="about" className="section section--deep">
+    <section id="top" className="hero">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <h1><span>Websites</span> <span>built by hand,</span> <span>piece by piece.</span></h1>
+          <p className="hero-lead">
+            I'm <strong>Christian Teja Pranata</strong>, a web developer in Surabaya. I design and
+            hand-code landing pages that load fast, look right on every phone, and get people to message you.
+          </p>
+          <div className="hero-actions">
+            <a href="#contact" className="btn btn--red btn--lg">Start a project <Arrow /></a>
+            <a href="#work" className="btn btn--line btn--lg">See my work</a>
+          </div>
+          <ul className="hero-facts">
+            <li><span className="dot dot--live" />Open for freelance</li>
+            <li>Based in Surabaya</li>
+            <li>Studying at <a href="https://istts.ac.id" target="_blank" rel="noopener noreferrer">iSTTS</a></li>
+          </ul>
+        </div>
+        <Floor />
+      </div>
+    </section>
+  );
+}
+
+// ─── WORK ────────────────────────────────────────────────────────────────────
+
+const PROJECTS = [
+  {
+    id: "myshuttl",
+    title: "myshuttl",
+    kind: "Web app · Badminton session host",
+    link: "https://myshuttl.vercel.app",
+    desc: "A web app for badminton groups. Hosts set up their weekly sessions, players join with a four-digit code, and the app keeps games fair while tracking each player's matches, wins and play time. Play more, wait less.",
+    tags: ["Next.js", "React", "Web app"],
+    desktop: shuttlDesktop,
+    mobile: shuttlMobile,
+  },
+  {
+    id: "brunsj",
+    title: "Brunsj Bake House",
+    kind: "Bakery storefront · Surabaya",
+    link: "https://brunsj-site.vercel.app",
+    desc: "A warm storefront for a local cheesecake bakery: menu, daily specials, opening hours for both outlets, and the brand story, designed to make people visit the shop.",
+    tags: ["React", "CSS animation", "Responsive"],
+    desktop: brunsjDesktop,
+    mobile: brunsjMobile,
+  },
+  {
+    id: "klea",
+    title: "Flovia Klea",
+    kind: "Model & actress portfolio",
+    link: "https://porto-klea.vercel.app",
+    desc: "An editorial portfolio for a model and performer, with full-bleed photography, a lookbook grid and quiet typography that lets the pictures lead.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    desktop: kleaDesktop,
+    mobile: kleaMobile,
+  },
+  {
+    id: "ut",
+    title: "UT Admin",
+    kind: "Lecturer dashboard · Universitas Terbuka",
+    link: "",
+    desc: "An admin dashboard for managing faculty: search and filter lecturers by department and status, see their courses and class assignments at a glance, and add new lecturers. The table turns into a card list on phones.",
+    tags: ["React", "Tailwind CSS", "Dashboard"],
+    desktop: utDesktop,
+    mobile: utMobile,
+  },
+];
+
+function Project({ p, flip }) {
+  return (
+    <article className={`project${flip ? " project--flip" : ""}`} data-wipe>
+      <div className="project-media">
+        <div className="frame">
+          {["tl", "tr", "bl", "br"].map(k => <Tile key={k} motif="star" className={`frame-corner frame-corner--${k}`} />)}
+          <img className="shot-desktop" src={p.desktop} alt={`${p.title} on desktop`} width="1440" height="900" loading="lazy" decoding="async" />
+          <img className="shot-mobile" src={p.mobile} alt={`${p.title} on a phone`} width="390" height="844" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div className="project-body">
+        <h3>{p.title}</h3>
+        <p className="project-kind">{p.kind}</p>
+        <p>{p.desc}</p>
+        <ul className="tags">{p.tags.map(t => <li key={t}>{t}</li>)}</ul>
+        {p.link ? (
+          <a className="link-arrow" href={p.link} target="_blank" rel="noopener noreferrer">
+            Visit the live site <Arrow up />
+          </a>
+        ) : (
+          <p className="private-note">Private client project, so there's no public link. Screenshots use sample data.</p>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Work() {
+  return (
+    <section id="work" className="section">
       <div className="wrap">
-        <SectionLabel num="01">About me</SectionLabel>
-        <div className="about-grid">
-          <div className="about-side" data-reveal>
-            <div className="portrait">
-              <div className="portrait-frame">
-                <img src={myFace} alt="Christian Teja" loading="lazy" decoding="async" />
-              </div>
-              <span className="available">Available</span>
-            </div>
-            <div className="stack">
-              {stack.map(s => <span key={s} className="chip">{s}</span>)}
-            </div>
-          </div>
-
-          <div className="about-body">
-            <SectionTitle>Building web experiences with <em>intention.</em></SectionTitle>
-            <p data-reveal>
-              Hi — I'm <strong>Christian <b>Teja</b> Pranata</strong>, a web developer based in Surabaya, Indonesia. I build landing pages for small businesses and founders who need more than something that looks decent — they need a page that gets people to act.
-            </p>
-            <p data-reveal>
-              I'm currently a college student at <strong><a className="text-link" href="https://istts.ac.id" target="_blank" rel="noopener noreferrer">Institut Sains dan Teknologi Terpadu Surabaya</a></strong>, sharpening my craft in the classroom while building real projects for real clients outside of it.
-            </p>
-            <p data-reveal>
-              Every project is hand-coded from scratch using HTML, CSS, and React. No builders, no templates — just lean, fast code built around one goal: turning visitors into inquiries.
-            </p>
-
-            <a className="edu" data-reveal href="https://istts.ac.id" target="_blank" rel="noopener noreferrer">
-              <span className="edu-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" width={22} height={22}>
-                  <path d="M2 9l10-5 10 5-10 5L2 9z" /><path d="M6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.5M22 9v6" />
-                </svg>
-              </span>
-              <div>
-                <small>Education · Currently enrolled</small>
-                <h3>Institut Sains dan Teknologi Terpadu Surabaya</h3>
-                <span>ISTTS · College student · Surabaya, Indonesia</span>
-              </div>
-              <span className="edu-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <div className="stats" data-reveal>
-              {[["5+", "Projects completed"], ["100%", "Hand-coded output"], ["3", "Core technologies"]].map(([num, label]) => (
-                <div key={label}>
-                  <strong>{num}</strong>
-                  <span>{label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+        <header className="section-head">
+          <h2>Selected work</h2>
+          <p>Real sites for real people. Each one designed and written line by line, then tested on phones first.</p>
+        </header>
+        <div className="projects">
+          {PROJECTS.map((p, i) => <Project key={p.id} p={p} flip={i % 2 === 1} />)}
         </div>
       </div>
     </section>
@@ -296,132 +276,35 @@ function About() {
 // ─── SERVICES ────────────────────────────────────────────────────────────────
 
 const SERVICES = [
-  {
-    title: "Landing Page Design & Build",
-    desc: "Fully hand-coded landing pages that communicate your value clearly and look great on every device.",
-    tag: "HTML · CSS · React",
-    Icon: () => (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width={24} height={24}>
-        <rect x="3" y="3" width="18" height="14" rx="2" /><path d="M8 21h8M12 17v4" />
-      </svg>
-    ),
-  },
-  {
-    title: "Responsive & Mobile-First",
-    desc: "Every page is built to look pixel-perfect on phones, tablets, and desktops — no compromises.",
-    tag: "Responsive · Fluid Layout",
-    Icon: () => (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width={24} height={24}>
-        <rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" />
-      </svg>
-    ),
-  },
-  {
-    title: "Performance Optimized",
-    desc: "Clean minimal code with zero bloat — fast load times and better search engine rankings.",
-    tag: "Fast · SEO-Friendly",
-    Icon: () => (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width={24} height={24}>
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Custom React Components",
-    desc: "Bespoke interactive elements — animated heroes, smooth modals, carousels, and contact forms.",
-    tag: "React · Hooks · State",
-    Icon: () => (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width={24} height={24}>
-        <circle cx="12" cy="12" r="2" />
-        <ellipse cx="12" cy="12" rx="10" ry="4" />
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
-      </svg>
-    ),
-  },
-  {
-    title: "Conversion-Focused Layout",
-    desc: "Structure and hierarchy designed to guide visitors toward your call-to-action naturally.",
-    tag: "CRO · UX-Informed",
-    Icon: () => (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width={24} height={24}>
-        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Ongoing Support & Revisions",
-    desc: "Flexible revision rounds included. I stay available post-delivery to make sure everything is right.",
-    tag: "Revisions · Support",
-    Icon: () => (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width={24} height={24}>
-        <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-      </svg>
-    ),
-  },
+  { title: "Landing page design & build", desc: "A page that explains what you sell in seconds and looks good on every device. Designed and coded from scratch.", tag: "HTML · CSS · React", motif: "star" },
+  { title: "Mobile-first layouts", desc: "Most of your visitors are on a phone. I build for the small screen first, then let it grow to tablet and desktop.", tag: "Responsive · Fluid", motif: "band" },
+  { title: "Fast, light pages", desc: "Clean code with nothing extra, so pages open quickly on mobile data and rank better in search.", tag: "Performance · SEO", motif: "half" },
+  { title: "Custom React components", desc: "Menus, galleries, sliders, booking or contact forms, built to fit your page rather than bolted on.", tag: "React · Hooks", motif: "petal" },
+  { title: "Layouts that lead to action", desc: "Clear order and hierarchy that walks visitors toward the one thing you want them to do: call, order, or book.", tag: "UX · Conversion", motif: "ring" },
+  { title: "Revisions & support", desc: "Revision rounds are included, and I stay reachable after launch to fix and update things.", tag: "Revisions · Aftercare", motif: "star" },
 ];
 
 function Services() {
   return (
-    <section id="services" className="section">
+    <section id="services" className="section section--teal">
+      <Strip ground={C.tealDeep} figure={C.ochre} dot={C.bone} />
       <div className="wrap">
-        <SectionLabel num="02">What I offer</SectionLabel>
-        <SectionTitle>Services built for <em>real results.</em></SectionTitle>
-        <div className="services" data-reveal>
+        <header className="section-head">
+          <h2>What I can build for you</h2>
+          <p>Everything you need to get a small business online properly, from the first sketch to the last fix.</p>
+        </header>
+        <ul className="services">
           {SERVICES.map((s, i) => (
-            <article key={s.title} className="service">
-              <div className="service-top">
-                <s.Icon />
-                <span>{`0${i + 1}`}</span>
+            <li key={s.title} className="service">
+              <Tile motif={s.motif} className="service-tile" ground={C.tealDeep} figure={i % 2 ? C.bone : C.ochre} dot={i % 2 ? C.ochre : C.bone} />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                <small>{s.tag}</small>
               </div>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-              <small>{s.tag}</small>
-            </article>
+            </li>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── PROJECTS ────────────────────────────────────────────────────────────────
-
-const PROJECTS = [
-{ num: "001", title: "Brunsj — Bake House Surabaya", link:"https://brunsj-site.vercel.app", desc: "Warm and inviting storefront page for a local Surabaya bakery, featuring the menu, daily specials, and brand story.", tags: ["React", "CSS Animations"] },
-{ num: "002", title: "Klea — Model Portfolio", link:"https://porto-klea.vercel.app", desc: "Sleek editorial portfolio for a model and muse, with full-bleed imagery, a lookbook grid, and minimal typography.", tags: ["HTML", "CSS", "JS"] },
-{ num: "003", title: "UT Admin — Lecturer Dashboard", link:"", desc: "Clean and functional admin panel for Universitas Terbuka lecturers, with course management, student data, and activity controls.", tags: ["React", "Dashboard", "Responsive"] },
-];
-
-function ProjectRow({ num, title, desc, tags, link }) {
-  const Row = link ? "a" : "div";
-  const linkProps = link ? { href: link, target: "_blank", rel: "noopener noreferrer" } : {};
-  return (
-    <Row className="work-row" data-reveal {...linkProps}>
-      <span className="work-num">{num}</span>
-      <div className="work-body">
-        <h3>{title}</h3>
-        <p>{desc}</p>
-      </div>
-      <div className="work-tags">
-        {tags.map(t => <span key={t} className="chip">{t}</span>)}
-      </div>
-      {link
-        ? <span className="work-arrow" aria-hidden="true">↗</span>
-        : <span className="work-arrow work-arrow--private" title="Private project — no public link">Private</span>}
-    </Row>
-  );
-}
-
-function Projects() {
-  return (
-    <section id="work" className="section section--deep">
-      <div className="wrap">
-        <SectionLabel num="03">Selected work</SectionLabel>
-        <SectionTitle>Recent <em>projects.</em></SectionTitle>
-        <div className="work">
-          {PROJECTS.map(p => <ProjectRow key={p.num} {...p} />)}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -430,25 +313,118 @@ function Projects() {
 // ─── PROCESS ─────────────────────────────────────────────────────────────────
 
 const STEPS = [
-  { title: "Discovery",      body: "We start with a brief chat to understand your business, goals, and what you need from the page." },
-  { title: "Build & Refine", body: "I code the page and share a live preview. You give feedback, I refine — until it feels exactly right." },
-  { title: "Delivery",       body: "You receive clean, organized source files ready to deploy, with handoff documentation included." },
+  { title: "Discovery", body: "A short chat about your business, your customers, and what the page needs to do." },
+  { title: "Build & refine", body: "I design and code the page and send you a live preview link. You give feedback, I refine it until it feels right." },
+  { title: "Delivery", body: "You get a live site and clean, organised source files, with notes on how to update it." },
 ];
 
 function Process() {
   return (
     <section id="process" className="section">
-      <div className="wrap">
-        <SectionLabel num="04">How I work</SectionLabel>
-        <SectionTitle>A simple, <em>clear</em> process.</SectionTitle>
+      <div className="wrap process">
+        <header className="section-head process-head">
+          <h2>How we'll work together</h2>
+          <p>Three steps, no surprises. You see a live preview the whole way through.</p>
+          <a href="#contact" className="btn btn--red">Start with step one <Arrow /></a>
+        </header>
         <ol className="steps">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="step" data-reveal style={{ "--d": `${i * 0.12}s` }}>
-              <span className="step-num" aria-hidden="true">{`0${i + 1}`}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
+            <li key={s.title} className="step">
+              <div className="step-tile" aria-hidden="true">
+                <Tile motif="band" ground={C.teal} figure={C.ochre} dot={C.bone} style={{ transform: `rotate(${i % 2 ? 90 : 0}deg)` }} />
+                <span>{i + 1}</span>
+              </div>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
             </li>
           ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+// ─── ABOUT ───────────────────────────────────────────────────────────────────
+
+const STACK = ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS", "Vite", "Figma", "Git", "Responsive design", "EmailJS"];
+
+function About() {
+  return (
+    <section id="about" className="section section--ochre">
+      <Strip motif="band" ground={C.ochre} figure={C.teal} />
+      <div className="wrap about">
+        <div className="about-text">
+          <h2>Hi, I'm Teja.</h2>
+          <p className="about-lead">
+            I build landing pages for small businesses and founders who need more than a page that looks decent.
+            They need a page that gets people to act.
+          </p>
+          <p>
+            I'm a student at{" "}
+            <a href="https://istts.ac.id" target="_blank" rel="noopener noreferrer">Institut Sains dan Teknologi Terpadu Surabaya</a>,
+            sharpening my craft in class while building real projects for real clients outside of it.
+            Every project is hand-coded with HTML, CSS and React. No page builders, no templates, just lean code
+            built around one goal: turning visitors into enquiries. So far I've completed more than five projects this way.
+          </p>
+        </div>
+        <div className="about-stack">
+          <h3>Tools I use every day</h3>
+          <ul className="stack">
+            {STACK.map(s => <li key={s}>{s}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── EXPERIENCE ──────────────────────────────────────────────────────────────
+
+function Experience() {
+  return (
+    <section id="experience" className="section">
+      <div className="wrap">
+        <header className="section-head">
+          <h2>Experience & education</h2>
+        </header>
+        <ol className="timeline">
+          <li className="entry">
+            <div className="entry-when">
+              <span className="now"><span className="dot dot--live" />Now</span>
+              <span>Feb 2026 – Present</span>
+              <span>Contract · On site</span>
+            </div>
+            <div className="entry-body">
+              <h3>Assistant to Vice Rector</h3>
+              <p className="entry-org">
+                <a href="https://istts.ac.id" target="_blank" rel="noopener noreferrer">Institut Sains dan Teknologi Terpadu Surabaya (iSTTS)</a> · Surabaya
+              </p>
+              <p>
+                I assist the Vice Rector with academic, administrative and strategic initiatives that support
+                the university's development and day-to-day operations.
+              </p>
+              <ul className="bullets">
+                <li>Produce promotional videos and digital content for university branding and outreach.</li>
+                <li>Coordinate with internal departments and external stakeholders so projects run smoothly.</li>
+                <li>Help plan and carry out academic, promotional and special projects for the Office of the Vice Rector.</li>
+              </ul>
+            </div>
+          </li>
+          <li className="entry">
+            <div className="entry-when">
+              <span>Currently enrolled</span>
+              <span>Education</span>
+            </div>
+            <div className="entry-body">
+              <h3>College student</h3>
+              <p className="entry-org">
+                <a href="https://istts.ac.id" target="_blank" rel="noopener noreferrer">Institut Sains dan Teknologi Terpadu Surabaya (iSTTS)</a> · Surabaya
+              </p>
+              <p>Studying while taking on freelance web projects for local businesses and individuals.</p>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
@@ -458,10 +434,11 @@ function Process() {
 // ─── CONTACT ─────────────────────────────────────────────────────────────────
 
 const LINKS = [
-  { kind: "Email",    label: "xtian120907@gmail.com", href: "mailto:xtian120907@gmail.com" },
-  { kind: "Threads",  label: "@chrs.tjp",             href: "https://www.threads.com/@chrs.tjp" },
-  { kind: "GitHub",   label: "kaidennxyz",            href: "https://github.com/kaidennxyz" },
-  { kind: "WhatsApp", label: "+62 813-3534-5484",     href: "https://wa.me/6281335345484" },
+  { kind: "WhatsApp", label: "+62 813-3534-5484", href: "https://wa.me/6281335345484" },
+  { kind: "Email", label: "xtian120907@gmail.com", href: "mailto:xtian120907@gmail.com" },
+  { kind: "LinkedIn", label: "Christian Teja Pranata", href: "https://www.linkedin.com/in/christian-teja-pranata-014316382" },
+  { kind: "Threads", label: "@c.teja08", href: "https://www.threads.com/@c.teja08" },
+  { kind: "GitHub", label: "kaidennxyz", href: "https://github.com/kaidennxyz" },
 ];
 
 function Contact() {
@@ -472,77 +449,70 @@ function Contact() {
   const handleSubmit = e => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message || status === "sending") return;
-
     setStatus("sending");
-    emailjs.send(
-      'service_ujet3qw',
-      'template_z7ohboc',
-      {
-        name:  form.name,
-        email: form.email,
-        message:    form.message,
-      },
-      'zgOoGWq3XjT0aKHtv'
-    )
-    .then(() => setStatus("sent"))
-    .catch(() => setStatus("error"));
+    emailjs
+      .send("service_ujet3qw", "template_z7ohboc", { name: form.name, email: form.email, message: form.message }, "zgOoGWq3XjT0aKHtv")
+      .then(() => setStatus("sent"))
+      .catch(() => setStatus("error"));
   };
 
   return (
-    <section id="contact" className="section section--deep">
-      <div className="wrap">
-        <div className="contact" data-reveal>
-          <div>
-            <div className="label">Get in touch</div>
-            <h2 className="title">Let's build something <em>together.</em></h2>
-            <p className="contact-lead">
-              Have a project in mind or just want to say hi? Fill in the form or reach me directly through any of the channels below.
-            </p>
-            <ul className="contact-links">
-              {LINKS.map(({ kind, label, href }) => (
-                <li key={kind}>
-                  <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    <small>{kind}</small>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {status === "sent" ? (
-            <div className="sent" role="status">
-              <span className="sent-mark" aria-hidden="true">✓</span>
-              <h3>Message sent!</h3>
-              <p>Thanks for reaching out — I'll get back to you within 1–2 business days.</p>
-            </div>
-          ) : (
-            <form className="form" onSubmit={handleSubmit}>
-              {[
-                { label: "Your name",     name: "name",  type: "text",  placeholder: "Your Name...",          autoComplete: "name" },
-                { label: "Email address", name: "email", type: "email", placeholder: "youremail@example.com", autoComplete: "email" },
-              ].map(({ label, name, ...rest }) => (
-                <div key={name} className="field">
-                  <label htmlFor={`f-${name}`}>{label}</label>
-                  <input id={`f-${name}`} name={name} value={form[name]} onChange={handleChange} required {...rest} />
-                </div>
-              ))}
-              <div className="field">
-                <label htmlFor="f-message">Tell me about your project</label>
-                <textarea id="f-message" name="message" value={form.message} onChange={handleChange}
-                  placeholder="I need a landing page for my new product launch..."
-                  rows={4} required
-                />
-              </div>
-              {status === "error" && (
-                <p className="form-error" role="alert">Something went wrong. Please try again.</p>
-              )}
-              <button type="submit" className="btn btn--ink" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : <>Send message <span>→</span></>}
-              </button>
-            </form>
-          )}
+    <section id="contact" className="section section--ink">
+      <Strip ground={C.ink} figure={C.teal} dot={C.ochre} />
+      <div className="wrap contact">
+        <div className="contact-intro">
+          <h2>Let's build your page.</h2>
+          <p>
+            Tell me about your business and what you need. I usually reply within one to two days,
+            or message me on WhatsApp for a faster answer.
+          </p>
+          <ul className="contact-links">
+            {LINKS.map(({ kind, label, href }) => (
+              <li key={kind}>
+                <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <small>{kind}</small>
+                  <span>{label}</span>
+                  <Arrow up />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        {status === "sent" ? (
+          <div className="sent" role="status">
+            <Tile motif="petal" className="sent-tile" ground={C.teal} figure={C.ochre} dot={C.bone} />
+            <h3>Message sent.</h3>
+            <p>Thanks for reaching out. I'll get back to you within one to two business days.</p>
+            <button type="button" className="btn btn--line-light" onClick={() => { setForm({ name: "", email: "", message: "" }); setStatus("idle"); }}>
+              Send another message
+            </button>
+          </div>
+        ) : (
+          <form className="form" onSubmit={handleSubmit} aria-busy={status === "sending"}>
+            <div className="field">
+              <label htmlFor="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" value={form.name} onChange={handleChange} placeholder="Budi Santoso" autoComplete="name" required />
+            </div>
+            <div className="field">
+              <label htmlFor="f-email">Email address</label>
+              <input id="f-email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@yourbusiness.com" autoComplete="email" inputMode="email" required />
+            </div>
+            <div className="field">
+              <label htmlFor="f-message">About your project</label>
+              <textarea id="f-message" name="message" value={form.message} onChange={handleChange} rows={5} required
+                placeholder="I run a coffee shop in Surabaya and need a landing page with our menu and location…" />
+            </div>
+            {status === "error" && (
+              <p className="form-error" role="alert">
+                The message didn't send. Check your connection and try again, or reach me on WhatsApp.
+              </p>
+            )}
+            <button type="submit" className="btn btn--red btn--lg btn--block" disabled={status === "sending"}>
+              {status === "sending" ? "Sending…" : <>Send message <Arrow /></>}
+            </button>
+          </form>
+        )}
       </div>
     </section>
   );
@@ -553,32 +523,57 @@ function Contact() {
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-word" aria-hidden="true">Teja.</div>
-      <div className="footer-row">
-        <span>© {new Date().getFullYear()} Christian Teja · Hand-crafted with HTML, CSS &amp; React</span>
-        <span>Surabaya, Indonesia</span>
-        <a href="#">Back to top ↑</a>
+      <div className="wrap footer-inner">
+        <p className="footer-word" aria-hidden="true">Teja<i>.</i></p>
+        <div className="footer-row">
+          <span>© {new Date().getFullYear()} Christian Teja Pranata. Designed and hand-coded in Surabaya.</span>
+          <a href="#top">Back to top</a>
+        </div>
       </div>
     </footer>
   );
 }
 
-// ─── ROOT ─────────────────────────────────────────────────────────────────────
+// ─── ROOT ────────────────────────────────────────────────────────────────────
+
+// Project frames wipe open once as they enter the viewport.
+function useWipe() {
+  useEffect(() => {
+    // Automated browsers (link previews, crawlers, screenshot tools) get the
+    // finished page: no scroll happens there, so nothing should wait for one.
+    if (navigator.webdriver) {
+      document.documentElement.classList.add("still");
+      document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = "eager"; });
+      return;
+    }
+    const els = document.querySelectorAll("[data-wipe]");
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("can-wipe");
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
 
 export default function Portfolio() {
-  useReveal();
+  useWipe();
   return (
     <>
-      <a href="#about" className="skip-link">Skip to content</a>
-      <div className="progress" aria-hidden="true" />
+      <a href="#work" className="skip-link">Skip to content</a>
       <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <About />
+        <Work />
         <Services />
-        <Projects />
         <Process />
+        <About />
+        <Experience />
         <Contact />
       </main>
       <Footer />

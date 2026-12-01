@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T22:10:00Z",
+  "title": "Design System: Teja",
+  "extensions": {
+    "colorMeta": {
+      "oxide-red": { "role": "primary", "displayName": "Oxide Red", "canonical": "#b23a22", "tonalRamp": ["#3b120a", "#5e1d10", "#962e19", "#b23a22", "#cc5a40", "#de8670", "#ecb3a4", "#f7ddd6"] },
+      "oxide-red-deep": { "role": "primary", "displayName": "Kiln Red", "canonical": "#962e19" },
+      "slate-teal": { "role": "secondary", "displayName": "Slate Teal", "canonical": "#1e4b55", "tonalRamp": ["#0c1f23", "#163a42", "#1e4b55", "#2f6672", "#4d8590", "#7aa6ae", "#aecacf", "#dde9eb"] },
+      "slate-teal-deep": { "role": "secondary", "displayName": "Deep Slate", "canonical": "#163a42" },
+      "ochre": { "role": "tertiary", "displayName": "Tegel Ochre", "canonical": "#d89a2b", "tonalRamp": ["#3a2a0c", "#3a2d14", "#7d5715", "#b17d1f", "#d89a2b", "#ecb957", "#f4d494", "#fbefd4"] },
+      "ochre-light": { "role": "tertiary", "displayName": "Light Ochre", "canonical": "#ecb957" },
+      "bone": { "role": "neutral", "displayName": "Bone Cement", "canonical": "#e4ddcf", "tonalRamp": ["#2a2824", "#4d483f", "#7a7468", "#a39985", "#bdb4a3", "#e4ddcf", "#efe9dc", "#f8f5ee"] },
+      "bone-light": { "role": "neutral", "displayName": "Light Bone", "canonical": "#efe9dc" },
+      "grout": { "role": "neutral", "displayName": "Grout", "canonical": "#bdb4a3" },
+      "grout-dark": { "role": "neutral", "displayName": "Dark Grout", "canonical": "#a39985" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1c1b18", "tonalRamp": ["#1c1b18", "#2a2824", "#45413a", "#5a554b", "#8d877b", "#c9c2b4", "#e4ddcf", "#efe9dc"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink Slab", "canonical": "#2a2824" },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#4d483f" },
+      "ink-rule": { "role": "neutral", "displayName": "Ink Rule", "canonical": "#45413a" },
+      "ink-field-stroke": { "role": "neutral", "displayName": "Field Stroke", "canonical": "#5a554b" },
+      "ink-faint": { "role": "neutral", "displayName": "Faint Ink", "canonical": "#8d877b" },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Bone on Ink", "canonical": "#c9c2b4" },
+      "teal-muted": { "role": "neutral", "displayName": "Muted Bone on Teal", "canonical": "#c8d3d1" },
+      "ochre-ink": { "role": "neutral", "displayName": "Ochre Ink", "canonical": "#3a2d14" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only, max 12ch." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings; About and Contact grow to clamp(2.6rem, 7vw, 4.75rem)." },
+      "title": { "displayName": "Title", "purpose": "Project names, experience roles, desktop service names." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Step and stack headings." },
+      "lead": { "displayName": "Lead", "purpose": "About opener." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs at 32-42rem measures." },
+      "label": { "displayName": "Label", "purpose": "Condensed uppercase stamp: tags, kinds, dates, form labels." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "Footer 'Teja.' only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Exponential ease-out for every transition and keyframe." },
+      { "name": "tile-lay", "value": "0.7s, 120ms + i * 45ms stagger, from opacity 0 scale 0.86", "purpose": "Hero floor laid once on load." },
+      { "name": "quarter-turn", "value": "transform 0.6s", "purpose": "Tiles turn 90deg on tap (floor) or hover (brand, service tiles)." },
+      { "name": "frame-wipe", "value": "clip-path 1.1s; phone shot fades up 0.6-0.8s after 0.6s", "purpose": "Project frames wipe open once on entering the viewport, alternating direction." },
+      { "name": "color-state", "value": "0.25s", "purpose": "Button and link colour changes." },
+      { "name": "nudge", "value": "transform 0.35s; 3px right or 2px up-right", "purpose": "Arrow icons on hover; nav underline scale-in." },
+      { "name": "menu-in", "value": "0.5s, 40ms stagger, from opacity 0 translateY(10px)", "purpose": "Mobile menu items." }
+    ],
+    "breakpoints": [
+      { "name": "hero-actions-stack", "value": "max-width 520px" },
+      { "name": "dash-compact", "value": "max-width 600px" },
+      { "name": "nav", "value": "880px" },
+      { "name": "two-column", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-red",
+      "description": "The only lit control: oxide red, square, with a nudging arrow. Used for every 'start / hire / send' action.",
+      "html": "<button class=\"ds-btn ds-btn-red\">Start a project <svg class=\"ds-ico\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M3 10h13M11 5l5 5-5 5\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 48px; padding: 0.75rem 1.25rem; font-family: var(--font, Archivo, system-ui, sans-serif); font-weight: 650; font-stretch: 105%; font-size: 1rem; line-height: 1.1; border: 2px solid transparent; border-radius: 0; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-ico { width: 1.1em; height: 1.1em; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover .ds-ico { transform: translateX(3px); } .ds-btn:focus-visible { outline: 3px solid #1e4b55; outline-offset: 3px; } .ds-btn-red { background: #b23a22; color: #efe9dc; } .ds-btn-red:hover { background: #962e19; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on bone: 2px ink stroke that fills ink on hover.",
+      "html": "<button class=\"ds-btn-line\">See my work</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.75rem 1.25rem; font-family: var(--font, Archivo, system-ui, sans-serif); font-weight: 650; font-stretch: 105%; font-size: 1rem; line-height: 1.1; background: transparent; color: #1c1b18; border: 2px solid #1c1b18; border-radius: 0; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-line:hover { background: #1c1b18; color: #efe9dc; } .ds-btn-line:focus-visible { outline: 3px solid #1e4b55; outline-offset: 3px; }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "refersTo": "link-arrow",
+      "description": "Outbound text link with an oxide-red underline and a lifting up-right arrow.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">Visit the live site <svg class=\"ds-ico\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M6 14L14 6M7 6h7v7\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 0.45em; min-height: 44px; font-family: var(--font, Archivo, system-ui, sans-serif); font-weight: 650; color: #1c1b18; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; text-decoration-color: #b23a22; } .ds-link-arrow .ds-ico { width: 1.1em; height: 1.1em; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-link-arrow:hover { color: #b23a22; } .ds-link-arrow:hover .ds-ico { transform: translate(2px,-2px); } .ds-link-arrow:focus-visible { outline: 3px solid #1e4b55; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Condensed uppercase stamp outlined in dark grout; project tech tags.",
+      "html": "<ul class=\"ds-tags\"><li>React</li><li>CSS animation</li><li>Responsive</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; } .ds-tags li { padding: 0.4rem 0.6rem; border: 1.5px solid #a39985; color: #1c1b18; font-family: var(--font, Archivo, system-ui, sans-serif); font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; line-height: 1.3; }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "stack-chip",
+      "description": "Light bone piece with an ink border, set on the ochre field.",
+      "html": "<div class=\"ds-stack-wrap\"><ul class=\"ds-stack\"><li>React</li><li>Vite</li><li>Figma</li></ul></div>",
+      "css": ".ds-stack-wrap { background: #d89a2b; padding: 1.5rem; } .ds-stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; } .ds-stack li { padding: 0.65rem 0.9rem; background: #efe9dc; color: #1c1b18; font-family: var(--font, Archivo, system-ui, sans-serif); font-weight: 600; font-size: 0.9375rem; border: 2px solid #1c1b18; }"
+    },
+    {
+      "name": "Ink Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square input on the ink slab; light-ochre stroke on focus.",
+      "html": "<div class=\"ds-form\"><label class=\"ds-label\" for=\"ds-n\">Your name</label><input id=\"ds-n\" class=\"ds-input\" placeholder=\"Budi Santoso\"></div>",
+      "css": ".ds-form { display: grid; gap: 0.5rem; background: #2a2824; padding: 1.5rem; border: 1px solid #45413a; } .ds-label { color: #c9c2b4; font-family: var(--font, Archivo, system-ui, sans-serif); font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; } .ds-input { width: 100%; min-height: 52px; padding: 0.9rem 1rem; background: #1c1b18; color: #efe9dc; border: 1.5px solid #5a554b; border-radius: 0; font: inherit; font-size: 1rem; caret-color: #ecb957; transition: border-color 0.2s; appearance: none; } .ds-input::placeholder { color: #8d877b; } .ds-input:hover { border-color: #7a7468; } .ds-input:focus { outline: none; border-color: #ecb957; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Bone bar: star tile brand, red hover rules under links, red Hire me button.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-brand-tile\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#1e4b55\"/><path d=\"M50 12L88 50L50 88L12 50Z\" fill=\"#d89a2b\"/><path d=\"M50 30L70 50L50 70L30 50Z\" fill=\"#1e4b55\"/><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"#e4ddcf\"/><path d=\"M0 0H18A18 18 0 0 1 0 18Z M100 0V18A18 18 0 0 1 82 0Z M100 100H82A18 18 0 0 1 100 82Z M0 100V82A18 18 0 0 1 18 100Z\" fill=\"#e4ddcf\"/></svg><span>Teja<i>.</i></span></a><nav class=\"ds-links\"><a href=\"#\">Work</a><a href=\"#\">Services</a><a href=\"#\">About</a></nav><a class=\"ds-hire\" href=\"#\">Hire me</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.5rem; padding: 0.75rem 1.5rem; background: #e4ddcf; border-bottom: 1px solid #bdb4a3; font-family: var(--font, Archivo, system-ui, sans-serif); color: #1c1b18; } .ds-brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 850; font-stretch: 120%; font-size: 1.35rem; letter-spacing: -0.02em; text-decoration: none; color: inherit; } .ds-brand i { font-style: normal; color: #1e4b55; } .ds-brand-tile { width: 30px; height: 30px; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-brand:hover .ds-brand-tile { transform: rotate(90deg); } .ds-links { display: flex; gap: 0.25rem; margin-left: auto; } .ds-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; font-weight: 550; text-decoration: none; color: inherit; } .ds-links a::after { content: \"\"; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 8px; height: 2px; background: #b23a22; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-links a:hover::after { transform: scaleX(1); } .ds-links a:focus-visible, .ds-brand:focus-visible, .ds-hire:focus-visible { outline: 3px solid #1e4b55; outline-offset: 3px; } .ds-hire { display: inline-flex; align-items: center; min-height: 48px; padding: 0.75rem 1.25rem; background: #b23a22; color: #efe9dc; font-weight: 650; font-stretch: 105%; text-decoration: none; transition: background-color 0.25s; } .ds-hire:hover { background: #962e19; }"
+    },
+    {
+      "name": "Project Frame",
+      "kind": "card",
+      "refersTo": "frame",
+      "description": "Light bone piece with a 3px grout border and star tiles over each corner, holding a screenshot.",
+      "html": "<div class=\"ds-frame\"><svg class=\"ds-corner ds-tl\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#1e4b55\"/><path d=\"M50 12L88 50L50 88L12 50Z\" fill=\"#d89a2b\"/><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"#e4ddcf\"/></svg><svg class=\"ds-corner ds-br\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#1e4b55\"/><path d=\"M50 12L88 50L50 88L12 50Z\" fill=\"#d89a2b\"/><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"#e4ddcf\"/></svg><div class=\"ds-shot\"></div></div>",
+      "css": ".ds-frame { position: relative; padding: 18px; background: #efe9dc; border: 3px solid #bdb4a3; } .ds-corner { position: absolute; width: 36px; height: 36px; } .ds-tl { top: -3px; left: -3px; } .ds-br { bottom: -3px; right: -3px; } .ds-shot { aspect-ratio: 16 / 10; background: #e4ddcf; border: 1px solid #bdb4a3; }"
+    },
+    {
+      "name": "Tile Floor",
+      "kind": "custom",
+      "refersTo": "floor",
+      "description": "Signature: 4x4 grid, portrait as a 3x3 block wrapped by seven flat geometric tiles (quarter, semi, diag, arch) with 6px gaps; each tile turns 90deg on click.",
+      "html": "<div class=\"ds-floor\"><button class=\"ds-tile\" aria-label=\"Turn tile\" onclick=\"this.style.setProperty('--r',(parseInt(this.style.getPropertyValue('--r')||0)+90)+'deg')\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#163a42\"/><g fill=\"#d89a2b\"><path d=\"M60 0A60 60 0 0 1 0 60V40A40 40 0 0 0 40 0Z\"/><path d=\"M40 100A60 60 0 0 1 100 40V60A40 40 0 0 0 60 100Z\"/></g></svg></button><button class=\"ds-tile\" aria-label=\"Turn tile\" style=\"--r:90deg\" onclick=\"this.style.setProperty('--r',(parseInt(this.style.getPropertyValue('--r')||0)+90)+'deg')\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#1e4b55\"/><g fill=\"#d89a2b\"><path d=\"M60 0A60 60 0 0 1 0 60V40A40 40 0 0 0 40 0Z\"/><path d=\"M40 100A60 60 0 0 1 100 40V60A40 40 0 0 0 60 100Z\"/></g></svg></button><button class=\"ds-tile\" aria-label=\"Turn tile\" style=\"--r:90deg\" onclick=\"this.style.setProperty('--r',(parseInt(this.style.getPropertyValue('--r')||0)+90)+'deg')\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#1e4b55\"/><g fill=\"#d89a2b\"><path d=\"M60 0A60 60 0 0 1 0 60V40A40 40 0 0 0 40 0Z\"/><path d=\"M40 100A60 60 0 0 1 100 40V60A40 40 0 0 0 60 100Z\"/></g></svg></button><button class=\"ds-tile\" aria-label=\"Turn tile\" onclick=\"this.style.setProperty('--r',(parseInt(this.style.getPropertyValue('--r')||0)+90)+'deg')\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect width=\"100\" height=\"100\" fill=\"#163a42\"/><g fill=\"#d89a2b\"><path d=\"M60 0A60 60 0 0 1 0 60V40A40 40 0 0 0 40 0Z\"/><path d=\"M40 100A60 60 0 0 1 100 40V60A40 40 0 0 0 60 100Z\"/></g></svg></button></div>",
+      "css": ".ds-floor { display: grid; grid-template-columns: repeat(2, 96px); gap: 3px; padding: 3px; background: #bdb4a3; width: max-content; } .ds-tile { width: 96px; height: 96px; padding: 0; border: 0; background: #1e4b55; cursor: pointer; overflow: hidden; } .ds-tile svg { display: block; width: 100%; height: 100%; transform: rotate(var(--r, 0deg)); transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-tile:hover svg { filter: brightness(1.08); } .ds-tile:focus-visible { outline: 3px solid #b23a22; outline-offset: -3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tegel Floor",
+    "overview": "The site is laid like an Indonesian cement-tile (tegel) floor: small, hand-made square pieces that only make a pattern when they are set right. Pages stand on a bone cement ground; blocks are separated by grey grout rather than by shadow or rounding; colour arrives in whole tile fields of slate teal, ochre and ink. Pattern is literal: SVG tile motifs (band, star, petal, half, ring) are drawn on a 100-unit cell whose edge crossings land on each side's midpoint, so any tile reconnects to its neighbours whichever way it is turned.\n\nThe mood is crafted, warm and tactile, never glossy. Density is generous: sections breathe on a fluid rhythm, and type does the structural work through Archivo's width axis rather than through a second family. Oxide red is the one lit colour, and it belongs to actions. Motion is a quarter-turn: tiles are laid once in a sweep on load, turn 90 degrees on tap or hover, and project frames wipe open once.\n\nThe world refuses both the dark developer portfolio and the cream editorial portfolio; it is a floor you can touch.",
+    "keyCharacteristics": [
+      "Bone cement ground (#e4ddcf) with grout lines (#bdb4a3) as the separator for everything.",
+      "Whole-section tile fields: slate teal, ochre and ink grounds, each opened by a repeating tile strip.",
+      "Oxide red reserved for actions: primary buttons, link underlines, nav hover rules.",
+      "One family, three widths: expanded heavy display, normal body, condensed uppercase labels.",
+      "Square corners on every block and control; curves live only inside tile motifs.",
+      "No shadows anywhere.",
+      "Quarter-turn motion on an exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1))."
+    ],
+    "rules": [
+      { "name": "The Lit Red Rule", "body": "Oxide red is the only lit colour and means \"act here\". It is never a section field, a tile figure or a decorative accent.", "section": "colors" },
+      { "name": "The Whole Field Rule", "body": "Teal, ochre and ink appear as whole section grounds or tile fields, opened by a tile strip at the top edge, never as tinted cards on the bone ground.", "section": "colors" },
+      { "name": "The Width Axis Rule", "body": "Hierarchy comes from Archivo's width and weight, not from a second family. Wide is for headings, condensed is for labels; body stays at 100%.", "section": "typography" },
+      { "name": "The Brand Period Rule", "body": "The \"Teja.\" mark always carries its period in a field colour: teal on bone, ochre on ink.", "section": "typography" },
+      { "name": "The Grout Not Shadow Rule", "body": "Separate with a line or a field change, never a shadow or blur.", "section": "elevation" },
+      { "name": "The Square Module Rule", "body": "Containers and controls are square-cornered; roundness is reserved for pattern inside a tile.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** separate surfaces with grout lines (1-3px in grout, dark grout or ink rule) or a change of field.",
+      "**Do** keep oxide red (#b23a22) for actions only: primary buttons, link underlines, nav hover rules.",
+      "**Do** open every coloured section with a tile strip, and draw any new motif on the 100-unit cell with edge crossings at side midpoints.",
+      "**Do** build hierarchy with Archivo's width axis: wide and heavy for headings, 75% condensed uppercase for labels.",
+      "**Do** keep blocks and controls square-cornered and touch targets at least 44px.",
+      "**Do** animate in quarter-turns and single wipes on cubic-bezier(0.16, 1, 0.3, 1), and show the finished state under reduced motion."
+    ],
+    "donts": [
+      "**Don't** add box-shadows, glows or blurs; this floor is flat.",
+      "**Don't** round containers, buttons, chips or inputs; curves stay inside the tiles.",
+      "**Don't** use oxide red as a section field, tile figure or decoration.",
+      "**Don't** introduce a second typeface; vary Archivo's width and weight instead.",
+      "**Don't** set colour as tinted cards on bone; colour arrives as whole fields.",
+      "**Don't** drift into the dark developer portfolio or the cream editorial portfolio."
+    ]
+  }
+}
